@@ -45,10 +45,12 @@ jobs:
         run: |
           cat >> app/build.gradle.kts <<'EOF'
 
-          // Keep Java and Kotlin bytecode targets consistent for JDK 17.
-          tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {
-              sourceCompatibility = "17"
-              targetCompatibility = "17"
+          // Configure the Android plugin's Java target to match Kotlin JVM 17.
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
           }
           EOF
 
