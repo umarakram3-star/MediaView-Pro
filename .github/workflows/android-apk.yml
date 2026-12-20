@@ -40,6 +40,18 @@ jobs:
           unzip -q MediaView-Pro-Android-Project.zip -d _buildsrc
           test -f _buildsrc/MediaView-Pro/app/build.gradle.kts
 
+      - name: Align Java and Kotlin JVM targets
+        working-directory: _buildsrc/MediaView-Pro
+        run: |
+          cat >> app/build.gradle.kts <<'EOF'
+
+          // Keep Java and Kotlin bytecode targets consistent for JDK 17.
+          tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {
+              sourceCompatibility = "17"
+              targetCompatibility = "17"
+          }
+          EOF
+
       - name: Build debug APK
         working-directory: _buildsrc/MediaView-Pro
         run: gradle :app:assembleDebug --no-daemon
